@@ -28,12 +28,13 @@ if [[ -z $COLORTERM ]] && [[ -n $LC_COLORTERM ]]; then
 fi
 
 starting_path=":$PATH:"
-vimwrapper="$HOME/.local/bin/vim"
-modified_path="${starting_path/:$vimwrapper:/:}"
-real_vim="$(PATH="$modified_path" command -v vim 2>/dev/null)"
+vimwrapper_dir=$(dirname "$HOME/.local/bin/vim")
+modified_path=(${path:#$vimwrapper_dir})
+real_vim="$(PATH="${(j|:|)modified_path}" command -v vim 2>/dev/null)"
 # This is the "simplest" way to get this that I've been able to find...
 # https://stackoverflow.com/a/43704557
 export VIMRUNTIME=$("$real_vim" -e -T dumb --cmd 'exe "set t_cm=\<C-M>"|echo $VIMRUNTIME|q' 2>&1 | tr -d '\015' | sed -E 's/(\s|\n|\r)+$//g')
+unset starting_path vimwrapper_dir modified_path real_vim
 
 if [[ -d "$HOME/.local/lib/bc.d" ]]; then
     for file in "$HOME"/.local/lib/bc.d/*.bc; do
