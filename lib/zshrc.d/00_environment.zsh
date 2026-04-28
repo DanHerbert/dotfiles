@@ -16,8 +16,12 @@ if [[ -z $XDG_CONFIG_HOME ]]; then
     done
 fi
 
-if [[ -n ${DISPLAY} ]] && [[ -n ${WAYLAND_DISPLAY} ]] && [[ -x "/opt/vscodium-bin/bin/codium" ]]; then
-    export VISUAL="$HOME/.local/bin/codium --wait"
+if [[ -n ${DISPLAY} ]] && [[ -n ${WAYLAND_DISPLAY} ]]; then
+    if command -v code >/dev/null 2>&1; then
+        export VISUAL="code --wait"
+    elif command -v codium >/dev/null 2>&1; then
+        export VISUAL="codium --wait"
+    fi
 fi
 
 # A surprising amount of modern apps misbehave without this specific value.
