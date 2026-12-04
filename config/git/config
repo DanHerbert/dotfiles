@@ -79,6 +79,7 @@
 	logds = log --oneline --decorate --graph --stat
 	whoiswinning = shortlog -s -n --all
 	puke = !git --no-pager log --stat --graph --all
+	cleanup-gone = "!git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -d"
 
 [include]
 	path = ~/.config/git/untracked_config
